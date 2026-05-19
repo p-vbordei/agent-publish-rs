@@ -30,3 +30,7 @@ clap = { version = "4", features = ["derive"] }
 
 [dev-dependencies]
 tempfile = "3.10"
+
+[[example]]
+name = "quickstart"
+path = "examples/quickstart.rs"
