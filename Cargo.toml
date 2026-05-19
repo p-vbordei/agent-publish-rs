@@ -1,0 +1,32 @@
+[package]
+name = "agent-publish"
+version = "0.1.0"
+edition = "2021"
+authors = ["Vlad Bordei <bordeivlad@gmail.com>"]
+description = "One-shot multi-registry release publisher for OSS packages (Rust port of @p-vbordei/agent-publish)"
+license = "Apache-2.0"
+repository = "https://github.com/p-vbordei/agent-publish-rs"
+readme = "README.md"
+keywords = ["agent", "publish", "npm", "github-release", "jcs"]
+categories = ["command-line-utilities", "development-tools"]
+
+[[bin]]
+name = "agent-publish"
+path = "src/main.rs"
+
+[lib]
+name = "agent_publish"
+path = "src/lib.rs"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["preserve_order"] }
+serde_yaml = "0.9"
+serde_jcs = "0.1"
+thiserror = "1.0"
+regex = "1.10"
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+clap = { version = "4", features = ["derive"] }
+
+[dev-dependencies]
+tempfile = "3.10"
